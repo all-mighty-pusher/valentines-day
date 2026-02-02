@@ -395,10 +395,23 @@
   });
 
   // ========== YES BUTTON ==========
+  let yesEnabled = true;
+
   btnYes.addEventListener('click', function() {
+    if (!yesEnabled) return;
     document.getElementById('ask-page').style.display = 'none';
     document.getElementById('yes-page').classList.add('show');
     fireConfetti();
+  });
+
+  // Disable Yes button briefly after each No tap
+  btnNo.addEventListener('click', function disableYes() {
+    yesEnabled = false;
+    btnYes.style.opacity = '0.6';
+    setTimeout(() => {
+      yesEnabled = true;
+      btnYes.style.opacity = '1';
+    }, 600);
   });
 
   // ========== CONFETTI ==========
